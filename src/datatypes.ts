@@ -118,6 +118,7 @@ export interface FieldInput {
   identifier: string;
   value?: string;
   format?: 'TEXT' | 'HTML';
+  /** A file of a multipart request (images, files, media); the clients of this SDK do not send multipart requests yet. */
   upload?: unknown;
 }
 
@@ -186,13 +187,18 @@ export function serializeFieldValue<T extends ValueDatatype>(datatype: T, value:
       return implodeStr(list(v as string | string[]), '|');
     case 'ezcountry':
       return list(v as string | string[]).join(',');
-    case 'ezkeyword':
-      return list(v as string | string[]).join(', ');
-    case 'ezurl': {
-      if (typeof v === 'string') {
-        return v;
+    case 'ezkeyword': {
+      const keywords = list(v as string | string[]);
+      if (keywords.some((k) => k.includes(','))) {
+        throw new TypeError('An ezkeyword keyword cannot hold a comma: the datatype splits keywords at commas');
       }
-      const link = v as { url: string; text?: string };
+      return keywords.join(', ');
+    }
+    case 'ezurl': {
+      const link = typeof v === 'string' ? { url: v } : (v as { url: string; text?: string });
+      if (link.url.includes('|')) {
+        throw new TypeError('An ezurl address cannot hold a |: the datatype reads the text after it');
+      }
       return link.text === undefined ? link.url : `${link.url}|${link.text}`;
     }
     case 'ezauthor':
@@ -206,6 +212,9 @@ export function serializeFieldValue<T extends ValueDatatype>(datatype: T, value:
         '&',
       );
     case 'ezobjectrelation':
+      if (v !== null && (!Number.isInteger(v) || (v as number) <= 0)) {
+        throw new TypeError(`ezobjectrelation takes an object id, not ${String(v)}`);
+      }
       return v === null ? '' : String(v);
     case 'ezobjectrelationlist':
       for (const id of v as number[]) {

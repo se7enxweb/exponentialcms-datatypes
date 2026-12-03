@@ -56,3 +56,11 @@ test('the GraphQL type of each datatype, and image variations', () => {
   assert.equal(imageVariation(image, 'large'), null);
   assert.equal(imageVariation(null, 'small'), null);
 });
+
+test('values the datatype would read differently are refused', () => {
+  assert.throws(() => serializeFieldValue('ezkeyword', ['a, b']), TypeError);
+  assert.throws(() => serializeFieldValue('ezurl', 'https://example.com/a|b'), TypeError);
+  assert.throws(() => serializeFieldValue('ezobjectrelation', 1.5), TypeError);
+  assert.throws(() => serializeFieldValue('ezobjectrelation', -3), TypeError);
+  assert.equal(serializeFieldValue('ezobjectrelation', 12), '12');
+});
