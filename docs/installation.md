@@ -1,0 +1,79 @@
+# Installation
+
+**What this is.** How to add `@exponentialcms/datatypes` to a project with each package manager and runtime.
+**When to use it.** Setting up a project.
+
+Quick example:
+
+```bash
+npm install @exponentialcms/datatypes
+```
+
+## Package managers
+
+| Tool | Command |
+|---|---|
+| npm | `npm install @exponentialcms/datatypes` |
+| pnpm | `pnpm add @exponentialcms/datatypes` |
+| Yarn | `yarn add @exponentialcms/datatypes` |
+| Bun | `bun add @exponentialcms/datatypes` |
+| Deno | `deno add npm:@exponentialcms/datatypes`, or import `npm:@exponentialcms/datatypes` directly |
+
+No runtime dependencies. If you only use the types, install it as a dev dependency (`npm install -D`); then nothing of
+it ships.
+
+### Before the first npm release
+
+Until 1.0.0 is on the npm registry, install from GitHub. This package has no `prepare` script, so the GitHub checkout
+is not built for you: build it once after installing, or depend on a commit of a fork that commits `dist/`.
+
+```bash
+npm install github:se7enxweb/exponentialcms-datatypes
+cd node_modules/@exponentialcms/datatypes && npm install --ignore-scripts && npx tsc -p tsconfig.esm.json && npx tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs
+```
+
+Without that build even type-only imports fail: the `exports` map points TypeScript at `dist/`. Pin a commit: `github:se7enxweb/exponentialcms-datatypes#<commit>`.
+
+## Runtimes
+
+| Runtime | Version | Tested in CI | Notes |
+|---|---|---|---|
+| Node.js | 20, 22, 24 | yes, every push | |
+| Bun | current | no | plain JavaScript, no APIs beyond `Date`, `String`, `Number` |
+| Deno | 2.x | no | `npm:` import |
+| Cloudflare Workers, Vercel / Netlify edge, Deno Deploy | current | no | no Node API used |
+| Browsers | current Chrome, Edge, Firefox, Safari | no | |
+| React Native / Expo | current | no | `bigint` for `ezinteger` needs a runtime with BigInt (Hermes has it) |
+
+"No" means: the package uses only core JavaScript, which these runtimes provide, but CI does not run there. Report a
+problem on one of them as a bug.
+
+One runtime difference matters: **`eztime` from a `Date`** uses the runtime's local time zone, which is usually UTC on
+servers and edge functions and the visitor's zone in browsers. See [i18n.md](i18n.md#time-zones).
+
+## Module formats
+
+| Import | Resolves to |
+|---|---|
+| `import { fieldInput } from '@exponentialcms/datatypes'` | `dist/esm/index.js` with `dist/esm/index.d.ts` |
+| `const { fieldInput } = require('@exponentialcms/datatypes')` | `dist/cjs/index.js` with `dist/cjs/index.d.ts` |
+
+`sideEffects: false`: bundlers drop what you do not import.
+
+## TypeScript settings
+
+`moduleResolution` `node16`, `nodenext` or `bundler`; `strict` recommended. `exactOptionalPropertyTypes` works (the
+package is built with it).
+
+```json
+{ "compilerOptions": { "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext", "strict": true } }
+```
+
+`bigint` literals (`42n`) for `ezinteger` need `target` ES2020 or later.
+
+## Checking the installation
+
+```bash
+node --input-type=module -e "import('@exponentialcms/datatypes').then(m => console.log(m.serializeFieldValue('ezboolean', true)))"
+# 1
+```

@@ -1,0 +1,38 @@
+# FAQ
+
+**What this is.** Short answers to common questions about `@exponentialcms/datatypes`. **When to use it.** Before
+opening an issue.
+
+Quick example: *Can I use it without TypeScript?* Yes, the serializers are plain JavaScript:
+
+```js
+import { serializeFieldValue } from '@exponentialcms/datatypes';
+console.log(serializeFieldValue('ezdatetime', Date.now()));
+```
+
+**Does it send requests?** No. It types values and writes strings. Send with `@exponentialcms/client`, any GraphQL
+client, or `fetch`.
+
+**Why strings for every field?** The server reads every field of a mutation with the datatype's `fromString()`, the
+CSV import's format. One format for every datatype keeps the API small; this package hides the formats.
+
+**Why does `ezdate` take milliseconds but write seconds?** Inputs follow JavaScript (`Date.now()` is milliseconds);
+the output follows the kernel (Unix seconds).
+
+**Can I write images with it?** No: files have no value format. Put the file in `FieldInput.upload`;
+`@exponentialcms/client` sends it as multipart.
+
+**Why is my datatype not in `FieldValueInputs`?** This package writes the 21 datatypes whose CSV format is clear. For
+others, write `{ identifier, value }` yourself in the datatype's own format, if the server's datatype reads one.
+
+**Why is `average` of `Rating` nullable but `count` not?** Without votes there is no average; the count is 0.
+
+**Where do generated types come from?** `@exponentialcms/codegen`, which builds on these value types.
+
+**Is `DATATYPE_GRAPHQL_TYPES` the schema?** It is the kernel's default mapping. A site's schema extensions can map
+more datatypes; the server's schema is the truth.
+
+**Does the naming style change `FieldInput.identifier`?** No. Mutations always take the administration's attribute
+identifier.
+
+**License?** GNU GPL v2.0 or later.
