@@ -59,13 +59,16 @@
     "docs:api": "node scripts/api-docs.mjs",
     "docs:check": "node scripts/api-docs.mjs --check && node scripts/clean.mjs build-docs && node scripts/check-doc-blocks.mjs",
     "examples": "node scripts/clean.mjs build-examples && tsc -p tsconfig.examples.json && node scripts/run-examples.mjs",
-    "test:install": "node scripts/check-git-install.mjs"
+    "test:install": "node scripts/check-git-install.mjs",
+    "contract": "exponential-codegen --openapi schema/exponential-core.openapi.json --types-only --out src/contract.generated.ts",
+    "contract:check": "exponential-codegen --openapi schema/exponential-core.openapi.json --types-only --out src/contract.generated.ts --check"
   },
   "publishConfig": {
     "access": "public"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@exponentialcms/codegen": "github:se7enxweb/exponentialcms-codegen#95266765ab7a4942ba81e4bb318ddd3399465af0",
     "@types/node": "^20.19.43",
     "eslint": "^10.16.0",
     "typescript": "^5.9.3",
