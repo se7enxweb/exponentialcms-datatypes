@@ -1,6 +1,6 @@
 # @exponentialcms/datatypes
 
-[![CI](https://github.com/se7enxweb/exponentialcms-datatypes/actions/workflows/ci.yml/badge.svg)](https://github.com/se7enxweb/exponentialcms-datatypes/actions/workflows/ci.yml) [![License: GPL-2.0-or-later OR LGPL-2.1-or-later OR MIT](https://img.shields.io/badge/license-GPL--2.0--or--later%20OR%20LGPL--2.1--or--later%20OR%20MIT-blue)](LICENSE)
+[![CI](https://github.com/se7enxweb/exponentialcms-datatypes/actions/workflows/ci.yml/badge.svg)](https://github.com/se7enxweb/exponentialcms-datatypes/actions/workflows/ci.yml) [![License: GPL-2.0-or-later OR LGPL-2.1-or-later OR MIT](https://img.shields.io/badge/license-GPL--2.0--or--later%20OR%20LGPL--2.1--or--later%20OR%20MIT-blue)](LICENSE) ![npm: not published yet](https://img.shields.io/badge/npm-not%20published%20yet-lightgrey)
 
 Types and helpers for the field values of the GraphQL API of [Exponential](https://github.com/se7enxweb/exponential),
 the maintained PHP CMS: the value types of the schema, the GraphQL type of every built-in datatype, and the string
@@ -8,6 +8,8 @@ formats mutations write field values in. No runtime dependency, ESM and CommonJS
 run anywhere JavaScript does.
 
 > Status: 1.0.0, not published to npm yet (see [installation](docs/installation.md)).
+
+> New here? The [5-minute Hello World](https://github.com/se7enxweb/create-exponentialcms/blob/main/docs/getting-started.md) runs Exponential 6 in a container and puts a typed query on a page.
 
 ## 30-second quick start
 
