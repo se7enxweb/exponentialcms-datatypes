@@ -457,31 +457,15 @@ const [hours, minutes] = opens.split(':').map(Number);
 
 ### Image
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezimage` field (GraphQL type `Image`). Every size is an image alias of the site's `image.ini`,
 made by the server when it is first asked for. `url`, `width`, `height` and `mimeType` take an `alias` argument in
 the query; `variations(aliases: [...])` returns several at once. Every field is `null` for an empty image.
 
 ```ts declaration
-interface Image {
-    url: string | null;
-    width: number | null;
-    height: number | null;
-    mimeType: string | null;
-    alt: string | null;
-    variations: ImageVariation[];
-}
+type Image = Contract.Image;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `url` | `string \| null` |  |  |
-| `width` | `number \| null` |  |  |
-| `height` | `number \| null` |  |  |
-| `mimeType` | `string \| null` |  |  |
-| `alt` | `string \| null` |  |  |
-| `variations` | `ImageVariation[]` |  |  |
 
 **Example**
 
@@ -496,27 +480,13 @@ function hasImage(image: Pick<Image, 'url'> | null): boolean {
 
 ### ImageVariation
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One alias of an image, as `variations(aliases:)` answers it: the alias name, its address and its size.
 
 ```ts declaration
-interface ImageVariation {
-    alias: string;
-    url: string | null;
-    width: number | null;
-    height: number | null;
-    mimeType: string | null;
-}
+type ImageVariation = Contract.ImageVariation;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `alias` | `string` |  |  |
-| `url` | `string \| null` |  |  |
-| `width` | `number \| null` |  |  |
-| `height` | `number \| null` |  |  |
-| `mimeType` | `string \| null` |  |  |
 
 **Example**
 
@@ -529,27 +499,17 @@ const srcsetEntry = small.url && small.width ? `${small.url} ${small.width}w` : 
 
 ### RichText
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezxmltext` field (GraphQL type `RichText`): the rendered `html`, the plain `text`, the stored
 `xml`, and an `excerpt(length:)` of the text. The HTML is made by the server from editors' content; sanitize it
 before rendering if you do not trust your editors (`@exponentialcms/richtext` does).
 
 ```ts declaration
-interface RichText {
-    html: string | null;
-    text: string | null;
-    xml: string | null;
+type RichText = Contract.RichText & {
     excerpt: string | null;
-}
+};
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `html` | `string \| null` |  |  |
-| `text` | `string \| null` |  |  |
-| `xml` | `string \| null` |  |  |
-| `excerpt` | `string \| null` |  |  |
 
 **Example**
 
@@ -563,26 +523,14 @@ function teaser(body: Pick<RichText, 'excerpt' | 'text'>): string {
 
 ### BinaryFile
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezbinaryfile` or `ezmedia` field (GraphQL type `BinaryFile`): the original file name, its
 MIME type, its size in bytes and its download address.
 
 ```ts declaration
-interface BinaryFile {
-    fileName: string | null;
-    mimeType: string | null;
-    size: number | null;
-    url: string | null;
-}
+type BinaryFile = Contract.BinaryFile;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `fileName` | `string \| null` |  |  |
-| `mimeType` | `string \| null` |  |  |
-| `size` | `number \| null` |  |  |
-| `url` | `string \| null` |  |  |
 
 **Example**
 
@@ -597,26 +545,14 @@ function downloadLabel(file: BinaryFile): string {
 
 ### Price
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezprice` field (GraphQL type `Price`): the stored `price`, the price including and excluding
 VAT, and the VAT percentage.
 
 ```ts declaration
-interface Price {
-    price: number | null;
-    incVat: number | null;
-    exVat: number | null;
-    vatPercent: number | null;
-}
+type Price = Contract.Price;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `price` | `number \| null` |  |  |
-| `incVat` | `number \| null` |  |  |
-| `exVat` | `number \| null` |  |  |
-| `vatPercent` | `number \| null` |  |  |
 
 **Example**
 
@@ -630,21 +566,13 @@ function format(price: Price, locale = 'de-DE', currency = 'EUR'): string {
 
 ### Link
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezurl` field (GraphQL type `Link`): the address and its optional link text.
 
 ```ts declaration
-interface Link {
-    url: string | null;
-    text: string | null;
-}
+type Link = Contract.Link;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `url` | `string \| null` |  |  |
-| `text` | `string \| null` |  |  |
 
 **Example**
 
@@ -657,21 +585,13 @@ const label = link.text ?? link.url ?? '';
 
 ### SelectionOption
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One chosen option of an `ezselection` field (the field is `[SelectionOption!]!`): its id and its name.
 
 ```ts declaration
-interface SelectionOption {
-    id: number;
-    name: string | null;
-}
+type SelectionOption = Contract.SelectionOption;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `id` | `number` |  |  |
-| `name` | `string \| null` |  |  |
 
 **Example**
 
@@ -684,21 +604,13 @@ const names = chosen.map((o) => o.name).filter(Boolean).join(', ');
 
 ### Country
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One country of an `ezcountry` field (the field is `[Country!]!`): its code and its name.
 
 ```ts declaration
-interface Country {
-    code: string;
-    name: string | null;
-}
+type Country = Contract.Country;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `code` | `string` |  |  |
-| `name` | `string \| null` |  |  |
 
 **Example**
 
@@ -711,20 +623,14 @@ const codes = countries.map((c) => c.code); // ['DE', 'AT']
 
 ### Author
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One author of an `ezauthor` field (the field is `[Author!]!`). Only the name is in the schema: e-mail addresses
 are never answered.
 
 ```ts declaration
-interface Author {
-    name: string | null;
-}
+type Author = Contract.Author;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `name` | `string \| null` |  |  |
 
 **Example**
 
@@ -737,21 +643,13 @@ const byline = authors.map((a) => a.name).join(' and ');
 
 ### Matrix
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezmatrix` field (GraphQL type `Matrix`): the column names and the rows of cells.
 
 ```ts declaration
-interface Matrix {
-    columns: string[];
-    rows: (string | null)[][];
-}
+type Matrix = Contract.Matrix;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `columns` | `string[]` |  |  |
-| `rows` | `(string \| null)[][]` |  |  |
 
 **Example**
 
@@ -764,23 +662,13 @@ const html = table.rows.map((row) => `<tr>${row.map((c) => `<td>${c ?? ''}</td>`
 
 ### GeoLocation
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezgmaplocation` field (GraphQL type `GeoLocation`): latitude, longitude and address.
 
 ```ts declaration
-interface GeoLocation {
-    latitude: number | null;
-    longitude: number | null;
-    address: string | null;
-}
+type GeoLocation = Contract.GeoLocation;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `latitude` | `number \| null` |  |  |
-| `longitude` | `number \| null` |  |  |
-| `address` | `string \| null` |  |  |
 
 **Example**
 
@@ -794,22 +682,14 @@ function mapLink(place: GeoLocation): string | null {
 
 ### Rating
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezsrrating` (star rating) field (GraphQL type `Rating`): the average, `null` without votes, and
 the number of votes.
 
 ```ts declaration
-interface Rating {
-    average: number | null;
-    count: number;
-}
+type Rating = Contract.Rating;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `average` | `number \| null` |  |  |
-| `count` | `number` |  |  |
 
 **Example**
 
@@ -821,32 +701,14 @@ const stars = (rating: Rating): string => (rating.average === null ? 'not rated 
 
 ### Metadata
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `xrowmetadata` field (GraphQL type `Metadata`): title, description, keywords, sitemap priority and
 change frequency, whether the sitemap uses it, and a canonical address.
 
 ```ts declaration
-interface Metadata {
-    title: string | null;
-    description: string | null;
-    keywords: string[];
-    priority: string | null;
-    change: string | null;
-    sitemapUse: boolean | null;
-    canonicalUrl: string | null;
-}
+type Metadata = Contract.Metadata;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `title` | `string \| null` |  |  |
-| `description` | `string \| null` |  |  |
-| `keywords` | `string[]` |  |  |
-| `priority` | `string \| null` |  |  |
-| `change` | `string \| null` |  |  |
-| `sitemapUse` | `boolean \| null` |  |  |
-| `canonicalUrl` | `string \| null` |  |  |
 
 **Example**
 
@@ -863,33 +725,17 @@ function headTags(meta: Metadata): string[] {
 
 ### EnhancedLink
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ngenhancedlink` field (GraphQL type `EnhancedLink`): an `internal` link to content or an
 `external` address, with its label, target, suffix and rel. `content` is the linked content when the user may read
 it; type it with the parameter.
 
 ```ts declaration
-interface EnhancedLink<TContent = unknown> {
-    type: 'internal' | 'external' | null;
-    url: string | null;
-    label: string | null;
-    target: string | null;
-    suffix: string | null;
-    rel: string | null;
+type EnhancedLink<TContent = unknown> = Omit<Contract.EnhancedLink, 'content'> & {
     content: TContent | null;
-}
+};
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `type` | `'internal' \| 'external' \| null` |  |  |
-| `url` | `string \| null` |  |  |
-| `label` | `string \| null` |  |  |
-| `target` | `string \| null` |  |  |
-| `suffix` | `string \| null` |  |  |
-| `rel` | `string \| null` |  |  |
-| `content` | `TContent \| null` |  |  |
 
 **Example**
 
@@ -905,23 +751,13 @@ function href(link: EnhancedLink<Linked>): string | null {
 
 ### Option
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One choice of an `ezoption` or `ezmultioption` field: its id, its text and the price it adds.
 
 ```ts declaration
-interface Option {
-    id: number | null;
-    value: string | null;
-    additionalPrice: number | null;
-}
+type Option = Contract.Option;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `id` | `number \| null` |  |  |
-| `value` | `string \| null` |  |  |
-| `additionalPrice` | `number \| null` |  |  |
 
 **Example**
 
@@ -933,21 +769,13 @@ const large: Option = { id: 2, value: 'Large', additionalPrice: 1.5 };
 
 ### OptionList
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezoption` field (GraphQL type `OptionList`): a name and its choices.
 
 ```ts declaration
-interface OptionList {
-    name: string | null;
-    options: Option[];
-}
+type OptionList = Contract.OptionList;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `name` | `string \| null` |  |  |
-| `options` | `Option[]` |  |  |
 
 **Example**
 
@@ -960,21 +788,13 @@ const values = size.options.map((o) => o.value);
 
 ### OptionGroup
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One group of an `ezmultioption` field (the field is `[OptionGroup!]!`): a name and its choices.
 
 ```ts declaration
-interface OptionGroup {
-    name: string | null;
-    options: Option[];
-}
+type OptionGroup = Contract.OptionGroup;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `name` | `string \| null` |  |  |
-| `options` | `Option[]` |  |  |
 
 **Example**
 
@@ -986,25 +806,13 @@ const groups: OptionGroup[] = [{ name: 'Colour', options: [{ id: 1, value: 'Blue
 
 ### Range
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 The value of an `ezrangeoption` field (GraphQL type `Range`): a name, start, stop and step.
 
 ```ts declaration
-interface Range {
-    name: string | null;
-    start: number | null;
-    stop: number | null;
-    step: number | null;
-}
+type Range = Contract.Range;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `name` | `string \| null` |  |  |
-| `start` | `number \| null` |  |  |
-| `stop` | `number \| null` |  |  |
-| `step` | `number \| null` |  |  |
 
 **Example**
 
@@ -1021,24 +829,14 @@ function values(range: Range): number[] {
 
 ### CurrencyPrice
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One price of an `ezmultiprice` field (the field is `[CurrencyPrice!]!`): the currency code, the value and the
 price type of the kernel.
 
 ```ts declaration
-interface CurrencyPrice {
-    currency: string;
-    value: number | null;
-    type: number | null;
-}
+type CurrencyPrice = Contract.CurrencyPrice;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `currency` | `string` |  |  |
-| `value` | `number \| null` |  |  |
-| `type` | `number \| null` |  |  |
 
 **Example**
 
@@ -1051,21 +849,13 @@ const euro = prices.find((p) => p.currency === 'EUR')?.value ?? null;
 
 ### EnumValue
 
-*interface*, from `src/values.ts`
+*type*, from `src/values.ts`
 
 One chosen value of an `ezenum` field (the field is `[EnumValue!]!`): the element and its value.
 
 ```ts declaration
-interface EnumValue {
-    element: string | null;
-    value: string | null;
-}
+type EnumValue = Contract.EnumValue;
 ```
-
-| Member | Type | Default | Description |
-|---|---|---|---|
-| `element` | `string \| null` |  |  |
-| `value` | `string \| null` |  |  |
 
 **Example**
 
