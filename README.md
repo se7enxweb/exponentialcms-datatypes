@@ -11,7 +11,7 @@ Types and helpers for the field values of the GraphQL API of [Exponential](https
 
 No runtime dependency, ESM and CommonJS, strict types. Node 20+ and modern browsers.
 
-> Status: 0.1.0, not published yet.
+> Status: 1.0.0, not published yet.
 
 ## Reading
 
