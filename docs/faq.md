@@ -35,4 +35,4 @@ more datatypes; the server's schema is the truth.
 **Does the naming style change `FieldInput.identifier`?** No. Mutations always take the administration's attribute
 identifier.
 
-**License?** GNU GPL v2.0 or later.
+**License?** GNU GPL v2.0 or later, GNU LGPL v2.1 or later, or MIT, at your choice (see [LICENSE](../LICENSE)).
