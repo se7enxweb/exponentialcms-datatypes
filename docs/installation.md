@@ -24,15 +24,20 @@ it ships.
 
 ### Before the first npm release
 
-Until 1.0.0 is on the npm registry, install from GitHub. This package has no `prepare` script, so the GitHub checkout
-is not built for you: build it once after installing, or depend on a commit of a fork that commits `dist/`.
+Until 1.0.0 is on the npm registry, install from GitHub. The package builds itself on install (its `prepare` script
+runs `npm run build`, as npm does for every git dependency), so `dist/` is there and both ESM and CommonJS imports
+work:
 
 ```bash
 npm install github:se7enxweb/exponentialcms-datatypes
-cd node_modules/@exponentialcms/datatypes && npm install --ignore-scripts && npx tsc -p tsconfig.esm.json && npx tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs
+pnpm add github:se7enxweb/exponentialcms-datatypes
+yarn add @exponentialcms/datatypes@github:se7enxweb/exponentialcms-datatypes
+bun add github:se7enxweb/exponentialcms-datatypes
 ```
 
-Without that build even type-only imports fail: the `exports` map points TypeScript at `dist/`. Pin a commit: `github:se7enxweb/exponentialcms-datatypes#<commit>`.
+Pin a commit for reproducible builds: `github:se7enxweb/exponentialcms-datatypes#<commit>`. The build needs the
+package's development dependencies (TypeScript), which npm installs for the build only. CI proves it on every push:
+`npm run test:install` installs the repository as a git dependency into an empty project and imports it.
 
 ## Runtimes
 

@@ -2,6 +2,8 @@
 
 ## 1.0.0 (not released yet)
 
+- Updated: The package builds itself when it is installed from its GitHub repository (`prepare`), checked in CI by
+  installing it as a git dependency (`npm run test:install`).
 - Updated: documentation: guides (getting started, installation, configuration, authentication, errors, caching,
   SSR/SSG/edge, languages and time zones, testing, security, performance, troubleshooting, FAQ, upgrading,
   maintainers, glossary), deep dives on value formats, reading values, writing mutations and the datatype mapping,
