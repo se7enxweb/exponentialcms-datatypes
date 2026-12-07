@@ -36,3 +36,10 @@
 - Added: the value types of the GraphQL schema of Exponential and the GraphQL type of every built-in datatype.
 - Added: `serializeFieldValue()`, `fieldInput()`, `implodeStr()` for the value formats of mutations;
   `imageVariation()`.
+
+- Updated: The license expression is `MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later`, in that order everywhere.
+  LICENSING.md explains the choice, the texts are in the root (LICENSE-*) and in LICENSES/ with REUSE.toml, so
+  GitHub and npm both detect the licenses.
+- Added: CONTRIBUTING.md, and the release workflow: a tag `v<version>` on main publishes the package to npm with
+  provenance after the release gates (metadata, license, docs, npm pack contents, publint, Are the types wrong?).
+
