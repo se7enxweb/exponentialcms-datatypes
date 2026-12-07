@@ -45,7 +45,8 @@ Each answers `status` (`PUBLISHED`, `DRAFT`, `PENDING` when an approval workflow
    (needs a signed-in request), or from the types `@exponentialcms/codegen` generated.
 2. **Build the fields** with `fieldInput(identifier, datatype, value)`. Use the attribute identifier of the
    administration, not the GraphQL field name (`name` stays `name`, even though GraphQL reads it as `name_field`).
-3. **Files** go as `{ identifier, upload: file }`; the client sends them as multipart.
+3. **Files** go as `{ identifier, upload: file }` (`fieldInput('image', 'ezimage', { file, alternativeText })`); the
+   client sends them as multipart.
 4. **Send** as variables (`$fields: [FieldInput!]!`), never interpolated into the query text.
 5. **Read the answer**: a `status` other than `PUBLISHED` is not an error (a workflow may hold the publish).
 

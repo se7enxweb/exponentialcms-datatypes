@@ -17,9 +17,11 @@ npm run lint && npm run typecheck && npm test && npm run build && npm run docs:c
 src/
   index.ts       the public API: re-exports, nothing else
   values.ts      the value types of the schema (types only, no run-time code)
-  datatypes.ts   DATATYPE_GRAPHQL_TYPES, FILE_DATATYPES, FieldValueInputs, FieldInput,
-                 implodeStr, serializeFieldValue, fieldInput, imageVariation
-test/            unit tests (node:test)
+  datatypes.ts   DATATYPE_GRAPHQL_TYPES, FILE_DATATYPES, VALUE_DATATYPES, READ_ONLY_DATATYPES,
+                 FieldValueInputs, FileFieldInputs, FieldInput, implodeStr, serializeFieldValue,
+                 fieldInput, imageVariation
+test/            unit tests (node:test); kernel-roundtrip.test.ts parses what is written with ports of the
+                 kernel's fromString()
 examples/        runnable examples; _mock/ is a mock end point that reads values back like the server
 scripts/         build, test, docs and examples tooling
 docs/            these documents; api-reference.md is generated

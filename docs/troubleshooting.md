@@ -22,7 +22,9 @@ console.log(JSON.stringify(fieldInput('hours', 'ezmatrix', [['Mon', '09:00|12:00
 | `An ezkeyword keyword cannot hold a comma` | a keyword like `salt, pepper` | split it into two keywords, or drop the comma |
 | `An ezurl address cannot hold a \|` | a URL with a bar | percent-encode it as `%7C` |
 | `ezobjectrelation takes an object id` | `0`, a node id string, a fraction | the object's `contentId` as a number |
-| `No value format for the datatype ...` | a datatype without a serializer here (`eztags`, `ezgmaplocation` ...) | write `{ identifier, value }` in that datatype's CSV format yourself, if it has one |
+| `No value format for the datatype ...` | a datatype that is not one of the 38 built-in ones (`mycompany_colour`) | write `{ identifier, value }` in that datatype's CSV format yourself, if it has one |
+| `... cannot be written: ...` | `ezenum` or `ezsrrating`: the kernel datatype has no `fromString()`, a value would be ignored | edit it in the administration; a rating comes from visitors' votes |
+| `An empty ... value leaves the field as it is` | an empty `ezselection`, `ezurl`, `ezidentifier`, `ezoption` or `ezmultioption` | the kernel ignores an empty text for them; leave the field out of the mutation |
 | `Only ezxmltext takes a format` | `format` on another datatype | drop it |
 
 ## Accepted here, refused by the server

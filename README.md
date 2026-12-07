@@ -47,30 +47,42 @@ const fields = [
 - **The datatype mapping**: the GraphQL type of the 38 built-in datatypes (`DATATYPE_GRAPHQL_TYPES`), the TypeScript
   type of each GraphQL type (`GraphQLValueTypes`), and the file datatypes (`FILE_DATATYPES`).
   `@exponentialcms/codegen` builds on it.
-- **Serializers for mutations**: `serializeFieldValue()` and `fieldInput()` write 21 datatypes in the format their
-  `fromString()` reads (the CSV import's), with the kernel's escaping (`implodeStr()`), and refuse a value the
-  datatype would read differently, before anything is sent.
+- **Serializers for mutations**: `serializeFieldValue()` and `fieldInput()` write every built-in datatype that can be
+  written: 33 as a value in the format their `fromString()` reads (the CSV import's, checked against the Exponential
+  6.0.15 kernel), with the kernel's escaping (`implodeStr()`), and the 3 file datatypes as uploads. They refuse a value
+  the datatype would refuse, ignore or read differently, before anything is sent. The 2 datatypes that cannot be
+  written (`ezenum`, `ezsrrating`: no `fromString()` in the kernel) are listed with the reason in
+  `READ_ONLY_DATATYPES`.
 - **`imageVariation()`** picks an image alias from the variations a query asked for.
 
 | Datatype | Value | Written as |
 |---|---|---|
 | `ezstring`, `eztext`, `ezemail`, `ezisbn`, `ezidentifier` | `string` | as it is |
 | `ezxmltext` | `string`, with `format` `TEXT` or `HTML` (or the stored XML) | as it is |
-| `ezinteger` | whole `number` or `bigint` | digits |
+| `ezinteger` | whole `number` or `bigint` (32-bit) | digits |
 | `ezfloat` | finite `number` | the number |
 | `ezboolean` | `boolean` | `1` or `0` |
-| `ezdate`, `ezdatetime` | `Date`, epoch milliseconds or an ISO 8601 string | Unix time in seconds |
-| `eztime` | `HH:MM[:SS]` or a `Date` | `HH:MM[:SS]` |
+| `ezdate`, `ezdatetime` | `Date`, epoch milliseconds, an ISO 8601 string or Unix seconds as digits | Unix time in seconds |
+| `eztime` | `H:M[:S]` or a `Date` | `H:M[:S]` |
 | `ezselection` | option names | names joined by `\|` (escaped) |
 | `ezcountry` | country codes | joined by `,` |
 | `ezkeyword` | keywords | joined by `, ` |
 | `ezurl` | a URL, or `{ url, text }` | `url\|text` |
-| `ezauthor` | `{ name, email? }[]` | `name\|email` joined by `&` |
+| `ezauthor` | `{ name, email?, id? }[]` | `name\|email\|id` joined by `&` |
 | `ezmatrix` | rows of cells | cells by `\|`, rows by `&` (escaped) |
 | `ezobjectrelation`, `ezobjectrelationlist` | object ids | ids joined by `-` |
 | `ezprice` | `{ price, vatTypeId, vatIncluded }` | `price\|vatTypeId\|1 or 0` |
-
-Files (`ezimage`, `ezbinaryfile`, `ezmedia`) are never values: they go as multipart uploads.
+| `ezmultiprice` | `{ vatTypeId, vatIncluded, prices }` | VAT type, `1` or `2`, then currency, value, `CUSTOM`/`AUTO` by `\|` |
+| `ezoption`, `ezmultioption`, `ezrangeoption` | option set, option groups, range | the kernel's `\|` and `&` lists |
+| `ezproductcategory` | a category id or name | `\|id` or `name\|` |
+| `ezsubtreesubscription` | `boolean` | `1` or `0` |
+| `ezgmaplocation` | `{ latitude, longitude, address? }` | `1\|#lat\|#lng\|#address` |
+| `eztags` | `{ id?, keyword, parentId, locale }[]` | ids, keywords, parents, locales by `\|#` |
+| `xrowmetadata` | title, description, keywords, sitemap, canonical URL ... | the datatype's `<MetaData>` XML |
+| `ngenhancedlink` | an internal (content id) or external link | the datatype's JSON |
+| `sckenhancedselection`, `ngclasslist` | identifiers | serialized list / joined by `,` |
+| `ezimage`, `ezbinaryfile`, `ezmedia` | `{ file, alternativeText? }` / `{ file, fileName? }` | a multipart upload (`FieldInput.upload`) |
+| `ezenum`, `ezsrrating` | | not written: no `fromString()` in the kernel (`READ_ONLY_DATATYPES`) |
 
 ## Compatibility
 

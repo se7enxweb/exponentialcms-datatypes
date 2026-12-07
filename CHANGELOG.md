@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+- Added: `serializeFieldValue()` and `fieldInput()` write every built-in datatype that can be written. New value
+  formats for `ezgmaplocation`, `xrowmetadata`, `ngenhancedlink`, `sckenhancedselection`, `ngclasslist`, `ezoption`,
+  `ezmultioption`, `ezrangeoption`, `ezmultiprice`, `ezsubtreesubscription`, `ezproductcategory` and `eztags`, each in
+  the format its `fromString()` reads in the Exponential 6.0.15 kernel (33 datatypes written as values in all).
+- Added: `fieldInput()` builds the field of a file datatype (`ezimage`, `ezbinaryfile`, `ezmedia`) from
+  `{ file, alternativeText? }` or `{ file, fileName? }`: the file as `upload`, the text as `value`.
+- Added: `READ_ONLY_DATATYPES` (`ezenum`, `ezsrrating`) with the reason each cannot be written: the kernel datatype
+  has no `fromString()`, so the server would ignore the value. Both serializers refuse them with that reason.
+- Added: `VALUE_DATATYPES`, and the types `FileFieldInputs`, `FileDatatype`, `WritableDatatype`, `FieldWriteInputs`,
+  `ReadOnlyDatatype`. Every one of the 38 datatypes of `DATATYPE_GRAPHQL_TYPES` is exactly one of value, file or
+  read-only, checked at compile time in the tests.
+- Updated: checks before sending where the kernel refuses or ignores a value: `ezinteger` outside -2147483648 to
+  2147483647 (the kernel's integer column; a larger `bigint` was accepted before), a control character in an
+  `ezemail`, a script address (`javascript:` ...) in an `ezurl`, country codes that are not two letters, keywords
+  over 255 characters, and an empty `ezselection`, `ezurl`, `ezidentifier`, `ezoption` or `ezmultioption`, which the
+  kernel ignores (the field would keep its value).
+- Updated: the forms the kernel's `toString()` writes are accepted as they are: `eztime` as `9:5:0`, `ezdate` and
+  `ezdatetime` as Unix seconds in digits, `ezauthor` with the author id.
+- Updated: tests for every datatype, with round trips through ports of the kernel's `fromString()` and the texts
+  its `toString()` writes; the documentation (value formats, datatype mapping, configuration, errors, security,
+  troubleshooting, FAQ) and examples 06, 12 and 14 cover all 38 datatypes.
+
 ## 1.0.0 (not released yet)
 
 - Updated: The package builds itself when it is installed from its GitHub repository (`prepare`), checked in CI by

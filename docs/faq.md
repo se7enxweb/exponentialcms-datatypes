@@ -19,11 +19,13 @@ CSV import's format. One format for every datatype keeps the API small; this pac
 **Why does `ezdate` take milliseconds but write seconds?** Inputs follow JavaScript (`Date.now()` is milliseconds);
 the output follows the kernel (Unix seconds).
 
-**Can I write images with it?** No: files have no value format. Put the file in `FieldInput.upload`;
-`@exponentialcms/client` sends it as multipart.
+**Can I write images with it?** Yes, as an upload: `fieldInput('image', 'ezimage', { file, alternativeText })`
+puts the file in `FieldInput.upload`, and `@exponentialcms/client` sends it as multipart. Files have no value format.
 
-**Why is my datatype not in `FieldValueInputs`?** This package writes the 21 datatypes whose CSV format is clear. For
-others, write `{ identifier, value }` yourself in the datatype's own format, if the server's datatype reads one.
+**Why is my datatype not in `FieldValueInputs`?** It is a file (`FileFieldInputs`: `ezimage`, `ezbinaryfile`,
+`ezmedia`), one of the two that cannot be written (`READ_ONLY_DATATYPES`: `ezenum`, `ezsrrating`, which have no
+`fromString()` in the kernel), or not one of the 38 built-in datatypes. For the last, write `{ identifier, value }`
+yourself in the datatype's own format, if the server's datatype reads one.
 
 **Why is `average` of `Rating` nullable but `count` not?** Without votes there is no average; the count is 0.
 

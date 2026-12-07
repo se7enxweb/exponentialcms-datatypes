@@ -20,7 +20,10 @@ serializeFieldValue('ezselection', ['News|Admin']); // 'News\\|Admin': one optio
 | a delimiter that cannot be escaped (`ezkeyword` comma, `ezurl` bar) | refused with `TypeError` |
 | an id that is not an id (`ezobjectrelation`, `ezobjectrelationlist`) | refused unless a positive whole number |
 | a silently truncated number (`ezinteger` 1.5) | refused |
-| a file path in a value | not possible: file datatypes have no value format; the server refuses paths too |
+| a file path in a value | not possible: file datatypes are written only as uploads (`fieldInput()` puts the file in `upload`); the server refuses paths too |
+| a script address (`javascript:` ...) in a link | refused for `ezurl`, `ngenhancedlink` and the canonical URL of `xrowmetadata`, also when hidden by entities or spaces |
+| a line break in an e-mail address (a header of its own in a mail) | refused, as the kernel refuses it |
+| serialized PHP for `sckenhancedselection` | written only as a list of strings; an identifier that looks like serialized PHP is wrapped in a list, so it is never read as PHP data |
 | a value sent before it is checked | every check runs before you send anything |
 
 ## What remains yours

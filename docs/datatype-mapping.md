@@ -1,8 +1,9 @@
 # The datatype mapping (deep dive)
 
 **What this is.** `DATATYPE_GRAPHQL_TYPES`, `GraphQLValueTypes`, `KnownDatatype`, `FILE_DATATYPES`,
-`FieldValueInputs` and `ValueDatatype`: which GraphQL type each datatype answers, which TypeScript type that is, and
-which datatypes can be written. **When to use it.** Writing a code generator, a generic form or renderer, or anything
+`FieldValueInputs`, `ValueDatatype`, `VALUE_DATATYPES`, `FileFieldInputs`, `FileDatatype`, `WritableDatatype` and
+`READ_ONLY_DATATYPES`: which GraphQL type each datatype answers, which TypeScript type that is, and how each datatype
+is written. **When to use it.** Writing a code generator, a generic form or renderer, or anything
 that handles fields of any class.
 
 Quick example:
@@ -25,8 +26,8 @@ graphqlType('mycompany_colour');   // 'String': unmapped datatypes are text
 | `ezboolean` | `Boolean` | `boolean` | yes |
 | `ezdate`, `ezdatetime`, `eztime` | `String` | `IsoDate`, `IsoDateTime`, `IsoTime` | yes |
 | `ezxmltext` | `RichText` | `RichText` | yes (with `format`) |
-| `ezimage` | `Image` | `Image` | no: a file (`FILE_DATATYPES`) |
-| `ezbinaryfile`, `ezmedia` | `BinaryFile` | `BinaryFile` | no: a file |
+| `ezimage` | `Image` | `Image` | as a file (`FILE_DATATYPES`): `fieldInput()` with `{ file, alternativeText? }` |
+| `ezbinaryfile`, `ezmedia` | `BinaryFile` | `BinaryFile` | as a file: `fieldInput()` with `{ file, fileName? }` |
 | `ezprice` | `Price` | `Price` | yes |
 | `ezurl` | `Link` | `Link` | yes |
 | `ezselection` | `[SelectionOption!]!` | `SelectionOption[]` | yes |
@@ -36,19 +37,19 @@ graphqlType('mycompany_colour');   // 'String': unmapped datatypes are text
 | `ezmatrix` | `Matrix` | `Matrix` | yes |
 | `ezobjectrelation` | `Content` | `ContentBase` & the class's fields | yes (an object id) |
 | `ezobjectrelationlist` | `[Content!]!` | the same, as a list | yes (object ids) |
-| `ezgmaplocation` | `GeoLocation` | `GeoLocation` | no |
-| `ezsrrating` | `Rating` | `Rating` | no |
-| `xrowmetadata` | `Metadata` | `Metadata` | no |
-| `ngenhancedlink` | `EnhancedLink` | `EnhancedLink` | no |
-| `sckenhancedselection`, `ngclasslist` | `[String!]!` | `string[]` | no |
-| `ezoption` | `OptionList` | `OptionList` | no |
-| `ezmultioption` | `[OptionGroup!]!` | `OptionGroup[]` | no |
-| `ezrangeoption` | `Range` | `Range` | no |
-| `ezmultiprice` | `[CurrencyPrice!]!` | `CurrencyPrice[]` | no |
-| `ezenum` | `[EnumValue!]!` | `EnumValue[]` | no |
-| `ezsubtreesubscription` | `Boolean` | `boolean` | no |
-| `ezproductcategory` | `String` | `string` | no |
-| `eztags` | `[Tag!]!` | `Tag[]` | no |
+| `ezgmaplocation` | `GeoLocation` | `GeoLocation` | yes |
+| `ezsrrating` | `Rating` | `Rating` | no: read-only (`READ_ONLY_DATATYPES`), computed from visitors' votes |
+| `xrowmetadata` | `Metadata` | `Metadata` | yes |
+| `ngenhancedlink` | `EnhancedLink` | `EnhancedLink` | yes |
+| `sckenhancedselection`, `ngclasslist` | `[String!]!` | `string[]` | yes |
+| `ezoption` | `OptionList` | `OptionList` | yes |
+| `ezmultioption` | `[OptionGroup!]!` | `OptionGroup[]` | yes |
+| `ezrangeoption` | `Range` | `Range` | yes |
+| `ezmultiprice` | `[CurrencyPrice!]!` | `CurrencyPrice[]` | yes |
+| `ezenum` | `[EnumValue!]!` | `EnumValue[]` | no: read-only (`READ_ONLY_DATATYPES`), the kernel datatype has no `fromString()` |
+| `ezsubtreesubscription` | `Boolean` | `boolean` | yes |
+| `ezproductcategory` | `String` | `string` | yes (an id or a name) |
+| `eztags` | `[Tag!]!` | `Tag[]` | yes |
 
 The GraphQL type strings keep the list and non-null markers (`[Country!]!`). Strip `[`, `]` and `!` for the named
 type, then look it up in `GraphQLValueTypes`:
@@ -70,6 +71,8 @@ GraphQL type; then the server's schema, not this table, is the truth: codegen re
 
 - `DATATYPE_GRAPHQL_TYPES` is a plain object: look up with `Object.prototype.hasOwnProperty.call` (or the
   `isKnown` guard of example 12), never `in`, which also finds `toString`.
-- `KnownDatatype` is its key union, `ValueDatatype` the key union of `FieldValueInputs`.
+- `KnownDatatype` is its key union, `ValueDatatype` the key union of `FieldValueInputs` (as a list:
+  `VALUE_DATATYPES`), `FileDatatype` that of `FileFieldInputs`, `ReadOnlyDatatype` that of `READ_ONLY_DATATYPES`.
+  Every `KnownDatatype` is exactly one of the three: 33 values, 3 files, 2 read-only.
 - New datatypes are added in minor versions: do not write exhaustive `switch` statements over `KnownDatatype` that
   fail to compile when one is added, unless you want that.
