@@ -33,9 +33,9 @@ serializeFieldValue('ezselection', ['News|Admin']); // 'News\\|Admin': one optio
   trusted (`@exponentialcms/richtext`).
 - **Text fields** are written as they are. The server stores them; your templates must escape them when rendering.
 - **Messages** of `TypeError` contain the refused value (`not <value>`): escape them before writing them into HTML.
-- **Links** (`ezurl`) are not checked for their scheme: a user could store `javascript:...`. Check the scheme of
-  user-supplied URLs before writing, and of stored URLs before rendering (`safeImageUrl`/`safeRedirectPath` of
-  `@exponentialcms/client` show the approach).
+- **Links**: the package refuses script addresses (`javascript:`, `data:` ...) only in what *it* writes. Links stored
+  by other means (the administration, imports, older content) are not checked: check the scheme of stored URLs before
+  rendering them (`safeImageUrl`/`safeRedirectPath` of `@exponentialcms/client` show the approach).
 - **Values go in variables**, never into the query text: `fields: $fields`.
 - **Credentials** for mutations belong on servers; this package never needs them.
 - **Person data**: `ezauthor` writes e-mail addresses to the site. The API never answers them back (only names), but

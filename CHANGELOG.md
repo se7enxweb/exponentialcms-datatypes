@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added: runtime cases (`test/runtime/cases.mjs`) that CI runs in Node.js, Bun, Deno and workerd on every push:
+  serializers, refusals and dates give the same texts in each runtime, and a file field's `File` goes out in a real
+  multipart request. The release gates block a failing run.
+- Updated: The README follows the common layout of the @exponentialcms packages (install, quick start, API
+  reference, configuration, errors, runtime compatibility with what CI really runs, security, related packages).
+- Updated: docs/security.md no longer says `ezurl` links are unchecked: the serializers refuse script addresses;
+  only links stored by other means need checking before rendering.
 - Added: `serializeFieldValue()` and `fieldInput()` write every built-in datatype that can be written. New value
   formats for `ezgmaplocation`, `xrowmetadata`, `ngenhancedlink`, `sckenhancedselection`, `ngclasslist`, `ezoption`,
   `ezmultioption`, `ezrangeoption`, `ezmultiprice`, `ezsubtreesubscription`, `ezproductcategory` and `eztags`, each in
