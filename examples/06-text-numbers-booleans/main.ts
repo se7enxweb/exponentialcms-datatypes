@@ -9,10 +9,11 @@ for (const datatype of ['ezstring', 'eztext', 'ezemail', 'ezisbn', 'ezidentifier
 }
 assert.equal(serializeFieldValue('eztext', 'Line one\nLine two'), 'Line one\nLine two');
 
-// integers: whole numbers and bigints, as digits
+// integers: whole numbers and bigints of the kernel's integer column (-2147483648 to 2147483647), as digits
 assert.equal(serializeFieldValue('ezinteger', 42), '42');
 assert.equal(serializeFieldValue('ezinteger', -7), '-7');
-assert.equal(serializeFieldValue('ezinteger', 9007199254740993n), '9007199254740993');
+assert.equal(serializeFieldValue('ezinteger', 2147483647n), '2147483647');
+assert.throws(() => serializeFieldValue('ezinteger', 9007199254740993n), /from -2147483648 to 2147483647/);
 assert.throws(() => serializeFieldValue('ezinteger', 4.5), TypeError);
 assert.throws(() => serializeFieldValue('ezinteger', Number.NaN), TypeError);
 

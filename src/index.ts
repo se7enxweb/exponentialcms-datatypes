@@ -6,9 +6,22 @@ export * from './values.js';
 export {
   DATATYPE_GRAPHQL_TYPES,
   FILE_DATATYPES,
+  READ_ONLY_DATATYPES,
+  VALUE_DATATYPES,
   fieldInput,
   imageVariation,
   implodeStr,
   serializeFieldValue,
 } from './datatypes.js';
-export type { FieldInput, FieldValueInputs, GraphQLValueTypes, KnownDatatype, ValueDatatype } from './datatypes.js';
+export type {
+  FieldInput,
+  FieldValueInputs,
+  FieldWriteInputs,
+  FileDatatype,
+  FileFieldInputs,
+  GraphQLValueTypes,
+  KnownDatatype,
+  ReadOnlyDatatype,
+  ValueDatatype,
+  WritableDatatype,
+} from './datatypes.js';

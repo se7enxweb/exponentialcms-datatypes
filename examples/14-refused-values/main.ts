@@ -13,7 +13,14 @@ const refusals: [string, () => unknown, RegExp][] = [
   ['ezobjectrelation, 0', () => serializeFieldValue('ezobjectrelation', 0), /takes an object id/],
   ['ezobjectrelationlist, a string id', () => serializeFieldValue('ezobjectrelationlist', ['312'] as unknown as number[]), /takes object ids/],
   ['ezprice, Infinity', () => serializeFieldValue('ezprice', { price: Infinity, vatTypeId: 1, vatIncluded: true }), /finite price/],
-  ['a datatype without a value format', () => serializeFieldValue('ezgmaplocation' as ValueDatatype, 'x' as never), /No value format for the datatype ezgmaplocation/],
+  ['ezinteger, beyond the integer column', () => serializeFieldValue('ezinteger', 2 ** 31), /from -2147483648 to 2147483647/],
+  ['ezselection, nothing chosen', () => serializeFieldValue('ezselection', []), /leaves the field as it is/],
+  ['ezurl, a script address', () => serializeFieldValue('ezurl', 'javascript:alert(1)'), /javascript: address/],
+  ['ezgmaplocation, no latitude', () => serializeFieldValue('ezgmaplocation', { latitude: Number.NaN, longitude: 13.4 }), /finite number as the latitude/],
+  ['eztags, a keyword with |#', () => serializeFieldValue('eztags', [{ keyword: 'a|#b', parentId: 0, locale: 'eng-GB' }]), /cannot hold \|#/],
+  ['a read-only datatype', () => serializeFieldValue('ezsrrating' as ValueDatatype, 'x' as never), /ezsrrating cannot be written/],
+  ['an image as a value', () => serializeFieldValue('ezimage' as ValueDatatype, 'x' as never), /takes a file/],
+  ['a datatype without a value format', () => serializeFieldValue('mycompany_colour' as ValueDatatype, 'x' as never), /No value format for the datatype mycompany_colour/],
   ['a format on ezstring', () => fieldInput('title', 'ezstring', 'x', 'HTML'), /Only ezxmltext takes a format/],
 ];
 
