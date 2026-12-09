@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 (2026-12-09)
+
+The GitHub tag v1.0.1 of this package (and its GitHub release) was never published to npm: the Release
+workflow refused it, because the README still said the package was not on npm and the CHANGELOG had no 1.0.1
+section. 1.0.2 is the first version on npm; it holds everything v1.0.1 did.
 
 - Added: runtime cases (`test/runtime/cases.mjs`) that CI runs in Node.js, Bun, Deno and workerd on every push:
   serializers, refusals and dates give the same texts in each runtime, and a file field's `File` goes out in a real
