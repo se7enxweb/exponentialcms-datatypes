@@ -1,6 +1,6 @@
 {
   "name": "@exponentialcms/datatypes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Types of the field values of the Exponential CMS GraphQL API (Image, RichText, Price ...), the GraphQL type of each built-in datatype, and the string formats mutations write field values in.",
   "keywords": [
     "exponential",
