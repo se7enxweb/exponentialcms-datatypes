@@ -4,6 +4,10 @@
  * @exponentialcms/codegen pick the fields a query asks for; these are the full shapes.
  */
 
+// The value types are the server's: generated from the core OpenAPI document of the Exponential kernel
+// (schema/exponential-core.openapi.json, npm run contract), never written here by hand.
+import type * as Contract from './contract.generated.js';
+
 /**
  * An ISO 8601 date and time as the API sends it: `published`, `modified`, and `ezdatetime` fields
  * (`2026-10-29T13:45:00+00:00`). A plain string at run time; the alias documents the format.
@@ -58,14 +62,7 @@ export type IsoTime = string;
  * }
  * ```
  */
-export interface Image {
-  url: string | null;
-  width: number | null;
-  height: number | null;
-  mimeType: string | null;
-  alt: string | null;
-  variations: ImageVariation[];
-}
+export type Image = Contract.Image;
 
 /**
  * One alias of an image, as `variations(aliases:)` answers it: the alias name, its address and its size.
@@ -78,13 +75,7 @@ export interface Image {
  * const srcsetEntry = small.url && small.width ? `${small.url} ${small.width}w` : null;
  * ```
  */
-export interface ImageVariation {
-  alias: string;
-  url: string | null;
-  width: number | null;
-  height: number | null;
-  mimeType: string | null;
-}
+export type ImageVariation = Contract.ImageVariation;
 
 /**
  * The value of an `ezxmltext` field (GraphQL type `RichText`): the rendered `html`, the plain `text`, the stored
@@ -100,12 +91,10 @@ export interface ImageVariation {
  * }
  * ```
  */
-export interface RichText {
-  html: string | null;
-  text: string | null;
-  xml: string | null;
+export type RichText = Contract.RichText & {
+  /** The start of the plain text, cut at a word: the GraphQL field excerpt(length), a computation, not a stored value. */
   excerpt: string | null;
-}
+};
 
 /**
  * The value of an `ezbinaryfile` or `ezmedia` field (GraphQL type `BinaryFile`): the original file name, its
@@ -121,12 +110,7 @@ export interface RichText {
  * }
  * ```
  */
-export interface BinaryFile {
-  fileName: string | null;
-  mimeType: string | null;
-  size: number | null;
-  url: string | null;
-}
+export type BinaryFile = Contract.BinaryFile;
 
 /**
  * The value of an `ezprice` field (GraphQL type `Price`): the stored `price`, the price including and excluding
@@ -141,12 +125,7 @@ export interface BinaryFile {
  * }
  * ```
  */
-export interface Price {
-  price: number | null;
-  incVat: number | null;
-  exVat: number | null;
-  vatPercent: number | null;
-}
+export type Price = Contract.Price;
 
 /**
  * The value of an `ezurl` field (GraphQL type `Link`): the address and its optional link text.
@@ -159,10 +138,7 @@ export interface Price {
  * const label = link.text ?? link.url ?? '';
  * ```
  */
-export interface Link {
-  url: string | null;
-  text: string | null;
-}
+export type Link = Contract.Link;
 
 /**
  * One chosen option of an `ezselection` field (the field is `[SelectionOption!]!`): its id and its name.
@@ -175,10 +151,7 @@ export interface Link {
  * const names = chosen.map((o) => o.name).filter(Boolean).join(', ');
  * ```
  */
-export interface SelectionOption {
-  id: number;
-  name: string | null;
-}
+export type SelectionOption = Contract.SelectionOption;
 
 /**
  * One country of an `ezcountry` field (the field is `[Country!]!`): its code and its name.
@@ -191,10 +164,7 @@ export interface SelectionOption {
  * const codes = countries.map((c) => c.code); // ['DE', 'AT']
  * ```
  */
-export interface Country {
-  code: string;
-  name: string | null;
-}
+export type Country = Contract.Country;
 
 /**
  * One author of an `ezauthor` field (the field is `[Author!]!`). Only the name is in the schema: e-mail addresses
@@ -208,9 +178,7 @@ export interface Country {
  * const byline = authors.map((a) => a.name).join(' and ');
  * ```
  */
-export interface Author {
-  name: string | null;
-}
+export type Author = Contract.Author;
 
 /**
  * The value of an `ezmatrix` field (GraphQL type `Matrix`): the column names and the rows of cells.
@@ -223,10 +191,7 @@ export interface Author {
  * const html = table.rows.map((row) => `<tr>${row.map((c) => `<td>${c ?? ''}</td>`).join('')}</tr>`).join('');
  * ```
  */
-export interface Matrix {
-  columns: string[];
-  rows: (string | null)[][];
-}
+export type Matrix = Contract.Matrix;
 
 /**
  * The value of an `ezgmaplocation` field (GraphQL type `GeoLocation`): latitude, longitude and address.
@@ -240,11 +205,7 @@ export interface Matrix {
  * }
  * ```
  */
-export interface GeoLocation {
-  latitude: number | null;
-  longitude: number | null;
-  address: string | null;
-}
+export type GeoLocation = Contract.GeoLocation;
 
 /**
  * The value of an `ezsrrating` (star rating) field (GraphQL type `Rating`): the average, `null` without votes, and
@@ -257,10 +218,7 @@ export interface GeoLocation {
  * const stars = (rating: Rating): string => (rating.average === null ? 'not rated yet' : `${rating.average.toFixed(1)} of 5 (${rating.count})`);
  * ```
  */
-export interface Rating {
-  average: number | null;
-  count: number;
-}
+export type Rating = Contract.Rating;
 
 /**
  * The value of an `xrowmetadata` field (GraphQL type `Metadata`): title, description, keywords, sitemap priority and
@@ -278,15 +236,7 @@ export interface Rating {
  * }
  * ```
  */
-export interface Metadata {
-  title: string | null;
-  description: string | null;
-  keywords: string[];
-  priority: string | null;
-  change: string | null;
-  sitemapUse: boolean | null;
-  canonicalUrl: string | null;
-}
+export type Metadata = Contract.Metadata;
 
 /**
  * The value of an `ngenhancedlink` field (GraphQL type `EnhancedLink`): an `internal` link to content or an
@@ -304,15 +254,10 @@ export interface Metadata {
  * }
  * ```
  */
-export interface EnhancedLink<TContent = unknown> {
-  type: 'internal' | 'external' | null;
-  url: string | null;
-  label: string | null;
-  target: string | null;
-  suffix: string | null;
-  rel: string | null;
+export type EnhancedLink<TContent = unknown> = Omit<Contract.EnhancedLink, 'content'> & {
+  /** The linked content (internal links): typed by the query that asked for it. */
   content: TContent | null;
-}
+};
 
 /**
  * One choice of an `ezoption` or `ezmultioption` field: its id, its text and the price it adds.
@@ -324,11 +269,7 @@ export interface EnhancedLink<TContent = unknown> {
  * const large: Option = { id: 2, value: 'Large', additionalPrice: 1.5 };
  * ```
  */
-export interface Option {
-  id: number | null;
-  value: string | null;
-  additionalPrice: number | null;
-}
+export type Option = Contract.Option;
 
 /**
  * The value of an `ezoption` field (GraphQL type `OptionList`): a name and its choices.
@@ -341,10 +282,7 @@ export interface Option {
  * const values = size.options.map((o) => o.value);
  * ```
  */
-export interface OptionList {
-  name: string | null;
-  options: Option[];
-}
+export type OptionList = Contract.OptionList;
 
 /**
  * One group of an `ezmultioption` field (the field is `[OptionGroup!]!`): a name and its choices.
@@ -356,10 +294,7 @@ export interface OptionList {
  * const groups: OptionGroup[] = [{ name: 'Colour', options: [{ id: 1, value: 'Blue', additionalPrice: null }] }];
  * ```
  */
-export interface OptionGroup {
-  name: string | null;
-  options: Option[];
-}
+export type OptionGroup = Contract.OptionGroup;
 
 /**
  * The value of an `ezrangeoption` field (GraphQL type `Range`): a name, start, stop and step.
@@ -376,12 +311,7 @@ export interface OptionGroup {
  * }
  * ```
  */
-export interface Range {
-  name: string | null;
-  start: number | null;
-  stop: number | null;
-  step: number | null;
-}
+export type Range = Contract.Range;
 
 /**
  * One price of an `ezmultiprice` field (the field is `[CurrencyPrice!]!`): the currency code, the value and the
@@ -395,11 +325,7 @@ export interface Range {
  * const euro = prices.find((p) => p.currency === 'EUR')?.value ?? null;
  * ```
  */
-export interface CurrencyPrice {
-  currency: string;
-  value: number | null;
-  type: number | null;
-}
+export type CurrencyPrice = Contract.CurrencyPrice;
 
 /**
  * One chosen value of an `ezenum` field (the field is `[EnumValue!]!`): the element and its value.
@@ -411,10 +337,7 @@ export interface CurrencyPrice {
  * const chosen: EnumValue[] = [{ element: 'Red', value: 'red' }];
  * ```
  */
-export interface EnumValue {
-  element: string | null;
-  value: string | null;
-}
+export type EnumValue = Contract.EnumValue;
 
 /**
  * A tag of `eztags` (the field is `[Tag!]!`, and the root queries `tag` and `tags` answer it), while the eztags
