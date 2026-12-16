@@ -44,9 +44,10 @@ package's development dependencies (TypeScript), which npm installs for the buil
 | Runtime | Version | Tested in CI | Notes |
 |---|---|---|---|
 | Node.js | 20, 22, 24 | yes, every push | |
-| Bun | current | no | plain JavaScript, no APIs beyond `Date`, `String`, `Number` |
-| Deno | 2.x | no | `npm:` import |
-| Cloudflare Workers, Vercel / Netlify edge, Deno Deploy | current | no | no Node API used |
+| Bun | 1.x | yes, runtime cases (Bun 1.4) | plain JavaScript, no APIs beyond `Date`, `String`, `Number` |
+| Deno | 2.x | yes, runtime cases (Deno 2.9) | `npm:` import |
+| Cloudflare Workers | current compatibility date | yes, runtime cases in workerd (Miniflare) | no Node API used |
+| Vercel / Netlify edge, Deno Deploy | current | no | no Node API used, as Workers |
 | Browsers | current Chrome, Edge, Firefox, Safari | no | |
 | React Native / Expo | current | no | `bigint` for `ezinteger` needs a runtime with BigInt (Hermes has it) |
 

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   DATATYPE_GRAPHQL_TYPES,
   FILE_DATATYPES,
+  READ_ONLY_DATATYPES,
+  VALUE_DATATYPES,
   type FieldValueInputs,
   type GraphQLValueTypes,
   type KnownDatatype,
@@ -34,11 +36,14 @@ const de: CountryValue = { code: 'DE', name: 'Germany' };
 assert.deepEqual([...FILE_DATATYPES], ['ezimage', 'ezbinaryfile', 'ezmedia']);
 
 // the datatypes this package writes as values, and what each takes
-const writable: ValueDatatype[] = ['ezstring', 'ezdatetime', 'ezprice'];
+const writable: ValueDatatype[] = ['ezstring', 'ezdatetime', 'ezprice', 'eztags'];
 const when: FieldValueInputs['ezdatetime'] = Date.now();
+assert.ok(writable.every((d) => VALUE_DATATYPES.includes(d)));
+
+// every mapped datatype is a value, a file, or read-only (with the reason)
 const readOnly = (Object.keys(DATATYPE_GRAPHQL_TYPES) as KnownDatatype[]).filter(
-  (d) => !(['ezstring', 'eztext', 'ezemail', 'ezisbn', 'ezidentifier', 'ezinteger', 'ezfloat', 'ezboolean', 'ezdate', 'ezdatetime', 'eztime', 'ezxmltext', 'ezselection', 'ezcountry', 'ezkeyword', 'ezurl', 'ezauthor', 'ezmatrix', 'ezobjectrelation', 'ezobjectrelationlist', 'ezprice'] as string[]).includes(d) && !FILE_DATATYPES.includes(d),
+  (d) => !VALUE_DATATYPES.includes(d) && !FILE_DATATYPES.includes(d),
 );
-show(de, writable, typeof when, 'no value format here for:', readOnly.join(' '));
-assert.ok(readOnly.includes('eztags'));
-assert.ok(readOnly.includes('ezgmaplocation'));
+show(de, writable, typeof when, 'read-only:', readOnly.join(' '));
+assert.deepEqual([...readOnly].sort(), Object.keys(READ_ONLY_DATATYPES).sort());
+assert.deepEqual(readOnly, ['ezsrrating', 'ezenum']);
